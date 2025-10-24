@@ -185,7 +185,7 @@ function VoiceTraining() {
               <button
                 onClick={handleScrapeLinkedIn}
                 disabled={scraping || scrapingStatus?.scraping_status === 'in_progress'}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                className="btn-primary"
               >
                 {scraping || scrapingStatus?.scraping_status === 'in_progress' ? (
                   <>
@@ -204,7 +204,7 @@ function VoiceTraining() {
               <button
                 onClick={handleScrapeTwitter}
                 disabled={scraping || scrapingStatus?.scraping_status === 'in_progress'}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-black to-gray-900 text-white rounded-lg hover:from-gray-900 hover:to-black transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+                className="btn-primary"
               >
                 {scraping || scrapingStatus?.scraping_status === 'in_progress' ? (
                   <>
@@ -222,7 +222,7 @@ function VoiceTraining() {
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-gray-700 border-2 border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-all font-medium"
+            className="btn-secondary w-full"
           >
             <Plus size={18} />
             Add Manually
@@ -232,10 +232,10 @@ function VoiceTraining() {
 
       {/* Scraping Status Banner */}
       {scrapingStatus && (scrapingStatus.scraping_status === 'pending' || scrapingStatus.scraping_status === 'in_progress') && (
-        <div className="mb-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
+        <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <div className="flex items-center gap-3">
             <ScrapingStatus executiveId={selectedExecutive.id} onUpdate={handleScrapingUpdate} />
-            <span className="text-sm text-purple-700">
+            <span className="text-sm text-blue-700">
               This may take 30-60 seconds. You can continue working while we scrape posts.
             </span>
           </div>
@@ -249,7 +249,7 @@ function VoiceTraining() {
               <strong>{samplePosts.length} posts</strong> available for voice training
             </div>
             {scrapingStatus?.posts_scraped_count > 0 && (
-              <div className="flex items-center gap-1.5 text-xs text-purple-700">
+              <div className="flex items-center gap-1.5 text-xs text-blue-700">
                 <Sparkles size={12} />
                 {scrapingStatus.posts_scraped_count} from LinkedIn
               </div>
@@ -332,7 +332,7 @@ function VoiceTraining() {
               placeholder="Paste the full content of a previous post by this executive..."
               value={newPost.content}
               onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="form-textarea"
               rows="8"
               required
             />
@@ -347,7 +347,7 @@ function VoiceTraining() {
               type="date"
               value={newPost.posted_date}
               onChange={(e) => setNewPost({ ...newPost, posted_date: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="form-input"
             />
           </div>
 
@@ -355,14 +355,14 @@ function VoiceTraining() {
             <button
               type="submit"
               disabled={creating}
-              className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-2 px-4 rounded-lg hover:from-blue-700 hover:to-cyan-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex-1 btn-primary"
             >
               {creating ? 'Adding...' : 'Add Sample Post'}
             </button>
             <button
               type="button"
               onClick={() => setShowModal(false)}
-              className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="btn-secondary"
             >
               Cancel
             </button>

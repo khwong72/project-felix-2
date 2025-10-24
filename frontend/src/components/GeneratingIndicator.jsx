@@ -5,8 +5,8 @@ const loadingStages = [
   {
     icon: Brain,
     message: "Analyzing voice patterns...",
-    color: "text-purple-600",
-    bgColor: "bg-purple-100",
+    color: "text-blue-600",
+    bgColor: "bg-blue-100",
   },
   {
     icon: Search,
@@ -23,8 +23,8 @@ const loadingStages = [
   {
     icon: Sparkles,
     message: "Adding final touches...",
-    color: "text-pink-600",
-    bgColor: "bg-pink-100",
+    color: "text-gray-700",
+    bgColor: "bg-gray-100",
   },
 ];
 
@@ -69,7 +69,7 @@ function GeneratingIndicator() {
             key={index}
             className={`w-2 h-2 rounded-full transition-all duration-300 ${
               index === currentStage
-                ? 'bg-purple-600 w-8'
+                ? 'bg-gray-900 w-8'
                 : 'bg-gray-300'
             }`}
           />

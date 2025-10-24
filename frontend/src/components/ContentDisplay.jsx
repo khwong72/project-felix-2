@@ -141,7 +141,7 @@ function ContentDisplay() {
     <div className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-3">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+          <h2 className="text-2xl font-bold text-gray-900">
             Generated Content
           </h2>
           <PlatformBadge platform={generatedPlatform} />
@@ -149,7 +149,7 @@ function ContentDisplay() {
         <div className="flex gap-2">
           <button
             onClick={handleEdit}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-md"
+            className="btn-primary"
           >
             <Edit2 size={18} />
             {isEditing ? 'Save' : 'Edit'}
@@ -157,7 +157,7 @@ function ContentDisplay() {
           {isEditing && (
             <button
               onClick={handleCancelEdit}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-all transform hover:scale-105 shadow-md"
+              className="btn-secondary"
             >
               Cancel
             </button>
@@ -165,14 +165,14 @@ function ContentDisplay() {
           <button
             onClick={handleRegenerate}
             disabled={isRegenerating}
-            className="flex items-center gap-2 px-4 py-2 bg-primary-700 text-white rounded-lg hover:bg-primary-800 transition-all transform hover:scale-105 shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-primary"
           >
             <RefreshCw size={18} className={isRegenerating ? 'animate-spin' : ''} />
             {isRegenerating ? 'Regenerating...' : 'Regenerate'}
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-105 shadow-md"
+            className="btn-primary"
           >
             {copied ? <CheckCircle size={18} /> : <Copy size={18} />}
             {copied ? 'Copied!' : 'Copy'}
@@ -180,7 +180,7 @@ function ContentDisplay() {
           <button
             onClick={handlePublish}
             disabled={isPublishing}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-lg hover:from-orange-700 hover:to-red-700 transition-all transform hover:scale-105 shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-destructive"
           >
             <Send size={18} />
             {isPublishing ? 'Publishing...' : 'Publish'}
@@ -190,7 +190,7 @@ function ContentDisplay() {
 
       <div className="space-y-6">
         {/* Platform Selector for Publishing */}
-        <div className="p-4 bg-gradient-to-r from-orange-50 to-red-50 border-2 border-orange-200 rounded-xl">
+        <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-semibold text-orange-900 mb-1">Publish To</h3>
@@ -207,7 +207,7 @@ function ContentDisplay() {
         </div>
 
         {/* Main Content */}
-        <div className="p-5 bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl shadow-sm">
+        <div className="p-5 bg-white border-2 border-gray-200 rounded-lg shadow-sm">
           <h3 className="font-semibold mb-3 text-gray-700 flex items-center gap-2">
             <Sparkles size={16} className="text-primary-700" />
             Content
@@ -216,7 +216,7 @@ function ContentDisplay() {
             <textarea
               value={editedContent}
               onChange={(e) => setEditedContent(e.target.value)}
-              className="w-full min-h-[300px] p-4 text-gray-800 leading-relaxed border-2 border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+              className="form-textarea min-h-[300px] text-gray-800 leading-relaxed resize-y"
               placeholder="Edit your content here..."
             />
           ) : (
@@ -228,7 +228,7 @@ function ContentDisplay() {
 
         {/* Hook */}
         {generatedContent.hook && (
-          <div className="p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl">
+          <div className="p-5 bg-blue-50 border-2 border-blue-200 rounded-lg">
             <h3 className="font-semibold mb-3 text-blue-800 flex items-center gap-2">
               <TrendingUp size={16} />
               Suggested Hook
@@ -239,7 +239,7 @@ function ContentDisplay() {
 
         {/* Metrics */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="relative overflow-hidden p-4 bg-gray-50 border-2 border-gray-200 rounded-xl">
+          <div className="relative overflow-hidden p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
             <div className="relative z-10">
               <div className="text-sm text-gray-700 font-medium mb-1">Confidence</div>
               <div className="text-3xl font-bold text-gray-900">
@@ -249,7 +249,7 @@ function ContentDisplay() {
             <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-gray-200 rounded-full opacity-20"></div>
           </div>
 
-          <div className="relative overflow-hidden p-4 bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200 rounded-xl">
+          <div className="relative overflow-hidden p-4 bg-green-50 border-2 border-green-200 rounded-lg">
             <div className="relative z-10">
               <div className="text-sm text-green-700 font-medium mb-1">Burstiness</div>
               <div className="text-3xl font-bold text-green-900">
@@ -259,7 +259,7 @@ function ContentDisplay() {
             <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-green-200 rounded-full opacity-20"></div>
           </div>
 
-          <div className="relative overflow-hidden p-4 bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-200 rounded-xl">
+          <div className="relative overflow-hidden p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
             <div className="relative z-10">
               <div className="text-sm text-orange-700 font-medium mb-1 flex items-center gap-1">
                 <RotateCcw size={14} />
@@ -272,7 +272,7 @@ function ContentDisplay() {
             <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-orange-200 rounded-full opacity-20"></div>
           </div>
 
-          <div className="relative overflow-hidden p-4 bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-200 rounded-xl">
+          <div className="relative overflow-hidden p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
             <div className="relative z-10">
               <div className="text-sm text-gray-700 font-medium mb-1 flex items-center gap-1">
                 <DollarSign size={14} />
@@ -288,7 +288,7 @@ function ContentDisplay() {
 
         {/* Facts */}
         {generatedContent.facts && generatedContent.facts.length > 0 && (
-          <div className="p-5 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl">
+          <div className="p-5 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
             <h3 className="font-semibold mb-3 text-emerald-800">Fact Checked Claims</h3>
             <ul className="space-y-3">
               {generatedContent.facts.map((fact, index) => (
@@ -313,7 +313,7 @@ function ContentDisplay() {
 
         {/* Style Issues */}
         {generatedContent.style_issues && generatedContent.style_issues.length > 0 && (
-          <div className="p-5 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-2xl">
+          <div className="p-5 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
             <h3 className="font-semibold mb-3 text-yellow-800">⚠️ Style Issues Found</h3>
             <ul className="space-y-2">
               {generatedContent.style_issues.map((issue, index) => (

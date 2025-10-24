@@ -74,7 +74,7 @@ function TagsEditor({ project, onUpdate }) {
     <div className="bg-white border-2 border-gray-200 rounded-xl p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Tag className="text-purple-600" size={20} />
+          <Tag className="text-gray-600" size={20} />
           <h3 className="font-semibold text-gray-900">Company Tags</h3>
           <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
             {tags.length} {tags.length === 1 ? 'tag' : 'tags'}
@@ -83,7 +83,7 @@ function TagsEditor({ project, onUpdate }) {
         {!isEditing && (
           <button
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-1 px-3 py-1.5 text-sm text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+            className="btn-ghost btn-sm"
           >
             <Edit2 size={14} />
             Edit
@@ -107,7 +107,7 @@ function TagsEditor({ project, onUpdate }) {
               key={index}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium ${
                 isEditing
-                  ? 'bg-purple-100 text-purple-700 border-2 border-purple-300'
+                  ? 'bg-blue-100 text-blue-700 border-2 border-blue-300'
                   : 'bg-gray-100 text-gray-700 border-2 border-gray-300'
               }`}
             >
@@ -115,7 +115,7 @@ function TagsEditor({ project, onUpdate }) {
               {isEditing && (
                 <button
                   onClick={() => handleRemoveTag(tag)}
-                  className="hover:bg-purple-200 rounded-full p-0.5 transition-colors"
+                  className="hover:bg-blue-200 rounded-full p-0.5 transition-colors"
                 >
                   <X size={14} />
                 </button>
@@ -135,12 +135,12 @@ function TagsEditor({ project, onUpdate }) {
               onChange={(e) => setNewTag(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Add a tag (e.g., AI, Healthcare, Marketing)"
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+              className="flex-1 form-input text-sm"
             />
             <button
               onClick={handleAddTag}
               disabled={!newTag.trim()}
-              className="flex items-center gap-1 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-medium"
+              className="btn-primary btn-sm"
             >
               <Plus size={16} />
               Add
@@ -152,7 +152,7 @@ function TagsEditor({ project, onUpdate }) {
             <button
               onClick={handleSave}
               disabled={saving || tags.length === 0}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:from-purple-700 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm font-medium"
+              className="flex-1 btn-primary btn-sm"
             >
               <Save size={16} />
               {saving ? 'Saving...' : 'Save Tags'}
@@ -160,7 +160,7 @@ function TagsEditor({ project, onUpdate }) {
             <button
               onClick={handleCancel}
               disabled={saving}
-              className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 transition-colors text-sm font-medium"
+              className="btn-secondary btn-sm"
             >
               Cancel
             </button>

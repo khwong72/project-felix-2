@@ -106,7 +106,7 @@ function ScrapingStatus({ executiveId, onUpdate }) {
     <div className="flex items-center gap-2">
       {getStatusBadge()}
       {status.scraping_status === 'completed' && status.posts_scraped_count > 0 && (
-        <Sparkles size={14} className="text-purple-500" />
+        <Sparkles size={14} className="text-gray-500" />
       )}
     </div>
   );

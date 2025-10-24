@@ -32,24 +32,24 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <Toaster position="top-right" />
 
       {/* Background decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-indigo-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gray-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gray-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse" style={{ animationDelay: '1s' }}></div>
       </div>
 
       <div className="max-w-md w-full relative">
         {/* Login Card */}
-        <div className="bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl p-8 animate-slideUp">
+        <div className="bg-white rounded-lg shadow-2xl p-8 animate-slideUp">
           {/* Logo/Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl mb-4 shadow-lg">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-900 rounded-lg mb-4 shadow-lg">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold text-gray-900">
               Flywheel
             </h1>
             <p className="text-gray-600 mt-2">AI-Powered Content Generation</p>
@@ -69,7 +69,7 @@ function Login() {
                   value={apiKey}
                   onChange={(e) => setApiKeyInput(e.target.value)}
                   placeholder="Enter your API key"
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                  className="form-input pl-10"
                   required
                 />
               </div>
@@ -78,7 +78,7 @@ function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-medium py-3 px-6 rounded-xl hover:from-purple-700 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg"
+              className="w-full btn-primary btn-lg"
             >
               {loading ? (
                 <span className="flex items-center justify-center">
@@ -95,14 +95,14 @@ function Login() {
           </form>
 
           {/* Test Key Hint */}
-          <div className="mt-6 p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl border border-purple-100">
-            <p className="text-xs font-medium text-purple-900 mb-1">Test API Key</p>
-            <code className="text-xs text-purple-700 font-mono">flywheel-test-key-2025</code>
+          <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <p className="text-xs font-medium text-blue-900 mb-1">Test API Key</p>
+            <code className="text-xs text-blue-700 font-mono">flywheel-test-key-2025</code>
           </div>
         </div>
 
         {/* Footer */}
-        <p className="text-center text-white/80 text-sm mt-6">
+        <p className="text-center text-gray-600 text-sm mt-6">
           Powered by Claude & Multi-Agent AI
         </p>
       </div>

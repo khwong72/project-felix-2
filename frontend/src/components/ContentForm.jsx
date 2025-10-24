@@ -76,7 +76,7 @@ function ContentForm() {
         Generate Content
       </h2>
 
-      <div className="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-xl">
+      <div className="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-lg">
         <p className="text-sm text-gray-900">
           <strong>Generating for:</strong> {selectedExecutive.name}
         </p>
@@ -92,7 +92,7 @@ function ContentForm() {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="What should this post be about? (e.g., 'AI in healthcare', 'team culture', 'recent product launch')"
-            className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+            className="form-textarea"
             rows="4"
             required
           />
@@ -116,7 +116,7 @@ function ContentForm() {
           <select
             value={stylePreset}
             onChange={(e) => setStylePreset(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+            className="form-select"
           >
             <option value="professional">Professional</option>
             <option value="thought_leadership">Thought Leadership</option>
@@ -128,7 +128,7 @@ function ContentForm() {
         <button
           type="submit"
           disabled={isGenerating}
-          className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary-700 text-white rounded-xl hover:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all"
+          className="btn-primary w-full"
         >
           <Sparkles size={20} />
           {isGenerating ? (
@@ -145,7 +145,7 @@ function ContentForm() {
         </button>
       </form>
 
-      <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl text-sm text-green-800">
+      <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">
         <strong>Multi-Agent System Active:</strong> Research → Write → Style Check → Fact Check → Quality Score
       </div>
     </div>

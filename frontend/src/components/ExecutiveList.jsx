@@ -107,7 +107,7 @@ function ExecutiveList() {
         <h2 className="text-xl font-bold text-gray-900">Executives</h2>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-lg hover:from-indigo-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-md"
+          className="btn-primary"
         >
           <Plus size={18} />
           New
@@ -119,10 +119,10 @@ function ExecutiveList() {
           <div
             key={executive.id}
             onClick={() => selectExecutive(executive)}
-            className={`group relative p-4 rounded-xl cursor-pointer transition-all ${
+            className={`group relative p-4 rounded-lg cursor-pointer transition-all ${
               selectedExecutive?.id === executive.id
-                ? 'bg-gradient-to-r from-indigo-50 to-blue-50 border-2 border-indigo-300 shadow-md'
-                : 'bg-white/60 backdrop-blur-sm border-2 border-gray-200 hover:border-indigo-200 hover:shadow-md'
+                ? 'bg-blue-50 border-2 border-blue-300 shadow-md'
+                : 'bg-white border-2 border-gray-200 hover:border-blue-200 hover:shadow-md'
             }`}
           >
             <div className="flex items-start gap-3">
@@ -175,7 +175,7 @@ function ExecutiveList() {
                   <button
                     onClick={(e) => handleRefreshPosts(executive, e)}
                     disabled={refreshingId === executive.id}
-                    className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded hover:bg-purple-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="badge badge-info"
                     title="Check news & generate posts"
                   >
                     <RefreshCw size={12} className={refreshingId === executive.id ? 'animate-spin' : ''} />
@@ -209,7 +209,7 @@ function ExecutiveList() {
               placeholder="e.g., Jane Smith"
               value={newExecutive.name}
               onChange={(e) => setNewExecutive({ ...newExecutive, name: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="form-input"
               required
             />
           </div>
@@ -223,7 +223,7 @@ function ExecutiveList() {
               placeholder="e.g., CEO, CTO, VP of Marketing"
               value={newExecutive.title}
               onChange={(e) => setNewExecutive({ ...newExecutive, title: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="form-input"
               required
             />
           </div>
@@ -237,7 +237,7 @@ function ExecutiveList() {
               placeholder="https://linkedin.com/in/..."
               value={newExecutive.linkedin_url}
               onChange={(e) => setNewExecutive({ ...newExecutive, linkedin_url: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="form-input"
             />
           </div>
 
@@ -250,7 +250,7 @@ function ExecutiveList() {
               placeholder="https://twitter.com/... or https://x.com/..."
               value={newExecutive.twitter_url}
               onChange={(e) => setNewExecutive({ ...newExecutive, twitter_url: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="form-input"
             />
           </div>
 
@@ -262,7 +262,7 @@ function ExecutiveList() {
               placeholder="Brief professional background..."
               value={newExecutive.bio}
               onChange={(e) => setNewExecutive({ ...newExecutive, bio: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="form-textarea"
               rows="3"
             />
           </div>
@@ -271,14 +271,14 @@ function ExecutiveList() {
             <button
               type="submit"
               disabled={creating}
-              className="flex-1 bg-gradient-to-r from-indigo-600 to-blue-600 text-white py-2 px-4 rounded-lg hover:from-indigo-700 hover:to-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex-1 btn-primary"
             >
               {creating ? 'Creating...' : 'Create Executive'}
             </button>
             <button
               type="button"
               onClick={() => setShowModal(false)}
-              className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="btn-secondary"
             >
               Cancel
             </button>

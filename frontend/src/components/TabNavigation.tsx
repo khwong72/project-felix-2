@@ -24,7 +24,7 @@ export function TabNavigation({ tabs, activeTab, onTabChange }: TabNavigationPro
   
   return (
     <Tabs value={activeTab} onValueChange={onTabChange} className="w-full" data-shadcn-tabs="true">
-      <TabsList className="grid w-full h-auto p-1 bg-gradient-to-r from-gray-100 to-gray-50 rounded-lg border border-gray-200" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <TabsList className="grid w-full h-auto p-1 bg-gray-50 rounded-lg border border-gray-200" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab) => (
           <TabsTrigger 
             key={tab.id} 

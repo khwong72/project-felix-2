@@ -72,8 +72,8 @@ function QuickOnboard({ isOpen, onClose, onSuccess }) {
       <form onSubmit={handleOnboard} className="space-y-6">
         {/* Header */}
         <div className="text-center pb-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-purple-100 to-indigo-100 rounded-full mb-3">
-            <Zap className="text-purple-600" size={24} />
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-gray-100 rounded-full mb-3">
+            <Zap className="text-gray-600" size={24} />
           </div>
           <p className="text-sm text-gray-600">
             Paste a company website and we'll automatically import company data and executives
@@ -90,7 +90,7 @@ function QuickOnboard({ isOpen, onClose, onSuccess }) {
             placeholder="e.g., stripe.com, openai.com, anthropic.com"
             value={companyUrl}
             onChange={(e) => setCompanyUrl(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-lg"
+            className="form-input text-lg py-3"
             disabled={loading}
             required
             autoFocus
@@ -102,16 +102,16 @@ function QuickOnboard({ isOpen, onClose, onSuccess }) {
 
         {/* Progress Steps */}
         {loading && (
-          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <div className="flex items-center gap-3">
-              <Loader2 className="text-purple-600 animate-spin" size={20} />
+              <Loader2 className="text-blue-600 animate-spin" size={20} />
               <div className="flex-1">
-                <p className="text-sm font-medium text-purple-900">
+                <p className="text-sm font-medium text-blue-900">
                   {stepMessages[step] || 'Processing...'}
                 </p>
-                <div className="mt-2 bg-purple-200 rounded-full h-1.5 overflow-hidden">
+                <div className="mt-2 bg-blue-200 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-purple-600 h-full transition-all duration-500 ease-out"
+                    className="bg-blue-600 h-full transition-all duration-500 ease-out"
                     style={{
                       width: step === 'fetching' ? '33%' : step === 'finding' ? '66%' : '100%'
                     }}
@@ -160,7 +160,7 @@ function QuickOnboard({ isOpen, onClose, onSuccess }) {
           <button
             type="submit"
             disabled={loading}
-            className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 px-4 rounded-lg hover:from-purple-700 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-105 shadow-md font-medium"
+            className="flex-1 btn-primary btn-lg"
           >
             {loading ? (
               <>
