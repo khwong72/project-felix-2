@@ -19,17 +19,21 @@ interface TabNavigationProps {
  * Maintains the same API as the original JSX component for backward compatibility
  */
 export function TabNavigation({ tabs, activeTab, onTabChange }: TabNavigationProps) {
+  // Proof that the shadcn version is being used
+  console.log('🎯 USING SHADCN TABS COMPONENT - TypeScript Version');
+  
   return (
-    <Tabs value={activeTab} onValueChange={onTabChange} className="w-full">
-      <TabsList className="grid w-full h-auto p-1 bg-gray-100" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+    <Tabs value={activeTab} onValueChange={onTabChange} className="w-full" data-shadcn-tabs="true">
+      <TabsList className="grid w-full h-auto p-1 bg-gradient-to-r from-gray-100 to-gray-50 rounded-lg border border-gray-200" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab) => (
           <TabsTrigger 
             key={tab.id} 
             value={tab.id}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium data-[state=active]:bg-white data-[state=active]:text-primary-700 data-[state=active]:shadow-sm"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium transition-all data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-blue-200 rounded-md"
           >
             {tab.icon && <tab.icon size={18} />}
-            {tab.label}
+            <span>{tab.label}</span>
+            {activeTab === tab.id && <span className="ml-1 text-xs">✓</span>}
           </TabsTrigger>
         ))}
       </TabsList>

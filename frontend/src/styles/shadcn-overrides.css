@@ -1,0 +1,70 @@
+/* Quick shadcn-style improvements for existing components */
+/* Apply these WITHOUT changing any component logic */
+
+/* Better Cards - Apply to existing project/executive cards */
+.card-improved {
+  @apply bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow;
+}
+
+/* Better Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md border border-gray-200 bg-white px-4 py-2 text-sm font-medium hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2;
+}
+
+/* Better Inputs */
+.input-improved {
+  @apply flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.textarea-improved {
+  @apply flex min-h-[80px] w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Better Layout Spacing */
+.section-spacing {
+  @apply space-y-4 p-6;
+}
+
+/* Loading States */
+.skeleton {
+  @apply animate-pulse rounded-md bg-gray-100;
+}
+
+/* Better Badges */
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2;
+}
+
+.badge-default {
+  @apply border border-gray-200 bg-white text-gray-900 hover:bg-gray-100;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-700;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-700;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-700;
+}
+
+/* Better Focus States */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-gray-950 focus:ring-offset-2;
+}
+
+/* Clean Dividers */
+.divider {
+  @apply border-t border-gray-200 my-4;
+}

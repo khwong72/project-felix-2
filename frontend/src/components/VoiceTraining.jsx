@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Plus, FileText, Trash2, Calendar, Sparkles, Loader2, Linkedin, Twitter } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
+import { getErrorMessage } from '../utils/errorHandler';
 import Modal from './Modal';
 import ScrapingStatus from './ScrapingStatus';
 
@@ -95,7 +96,7 @@ function VoiceTraining() {
 
       toast.success('LinkedIn scraping started! This may take 30-60 seconds.');
     } catch (error) {
-      const errorMessage = error.response?.data?.detail || 'Failed to start scraping';
+      const errorMessage = getErrorMessage(error, 'Failed to start scraping');
       toast.error(errorMessage);
       console.error('Failed to trigger scraping:', error);
     } finally {
@@ -122,7 +123,7 @@ function VoiceTraining() {
 
       toast.success('Twitter scraping started! This may take 30-60 seconds.');
     } catch (error) {
-      const errorMessage = error.response?.data?.detail || 'Failed to start scraping';
+      const errorMessage = getErrorMessage(error, 'Failed to start scraping');
       toast.error(errorMessage);
       console.error('Failed to trigger scraping:', error);
     } finally {

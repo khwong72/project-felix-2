@@ -1,4 +1,5 @@
 function TabNavigation({ tabs, activeTab, onTabChange }) {
+  console.log('❌ USING OLD JSX TABS - Not the shadcn version');
   return (
     <div className="flex gap-1 p-1 bg-gray-100 rounded-lg mb-6">
       {tabs.map((tab) => (

@@ -10,8 +10,6 @@ import ContentDisplay from './components/ContentDisplay';
 import PostCalendar from './components/PostCalendar';
 // Feature flag to test new TypeScript components
 const USE_NEW_COMPONENTS = import.meta.env.VITE_USE_NEW_COMPONENTS === 'true';
-console.log('USE_NEW_COMPONENTS:', USE_NEW_COMPONENTS);
-console.log('VITE_USE_NEW_COMPONENTS env var:', import.meta.env.VITE_USE_NEW_COMPONENTS);
 
 // Import both old and new versions
 import TabNavigationJSX from './components/TabNavigation';
@@ -34,10 +32,10 @@ function App() {
       <Toaster position="top-right" />
 
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-lg border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary-800 rounded-xl shadow-lg">
+            <div className="p-2 bg-gray-900 rounded-md">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -55,17 +53,17 @@ function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column - Projects & Executives */}
           <div className="lg:col-span-3 space-y-6">
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200">
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200">
               <ProjectList />
             </div>
 
             {selectedProject && (
               <>
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200 p-4">
+                <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
                   <TagsEditor project={selectedProject} onUpdate={handleProjectUpdate} />
                 </div>
 
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200">
+                <div className="bg-white rounded-lg shadow-sm border border-gray-200">
                   <ExecutiveList />
                 </div>
               </>
@@ -75,7 +73,7 @@ function App() {
           {/* Middle Left - Voice Training */}
           <div className="lg:col-span-3">
             {selectedExecutive && (
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200">
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200">
                 <VoiceTraining />
               </div>
             )}
@@ -84,7 +82,7 @@ function App() {
           {/* Right Section - Tabbed Content (Generate or Calendar) */}
           <div className="lg:col-span-6">
             {selectedExecutive && (
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200 p-6">
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                 <TabNavigation
                   tabs={[
                     { id: 'generate', label: 'Generate Content', icon: Wand2 },
@@ -96,17 +94,17 @@ function App() {
 
                 {activeTab === 'generate' && (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div className="bg-white rounded-xl">
+                    <div className="bg-white rounded-lg border border-gray-100">
                       <ContentForm />
                     </div>
-                    <div className="bg-white rounded-xl">
+                    <div className="bg-white rounded-lg border border-gray-100">
                       <ContentDisplay />
                     </div>
                   </div>
                 )}
 
                 {activeTab === 'calendar' && (
-                  <div className="bg-white rounded-xl">
+                  <div className="bg-white rounded-lg border border-gray-100">
                     <PostCalendar />
                   </div>
                 )}

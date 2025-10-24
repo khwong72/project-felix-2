@@ -3,6 +3,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import useStore from '../store/useStore';
 import apiService from '../services/api';
+import { getErrorMessage } from '../utils/errorHandler';
 import PlatformSelector from './PlatformSelector';
 
 function ContentDisplay() {
@@ -81,7 +82,8 @@ function ContentDisplay() {
       toast.success('Content regenerated successfully!');
     } catch (error) {
       console.error('Failed to regenerate content:', error);
-      toast.error('Failed to regenerate content');
+      const errorMessage = getErrorMessage(error, 'Failed to regenerate content');
+      toast.error(errorMessage);
     } finally {
       setIsRegenerating(false);
     }
@@ -112,7 +114,8 @@ function ContentDisplay() {
       setIsEditing(false);
     } catch (error) {
       console.error('Failed to publish content:', error);
-      toast.error('Failed to publish content');
+      const errorMessage = getErrorMessage(error, 'Failed to publish content');
+      toast.error(errorMessage);
     } finally {
       setIsPublishing(false);
     }

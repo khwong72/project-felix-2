@@ -2,6 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Zap, Loader2, CheckCircle, Users, Building2 } from 'lucide-react';
 import { apiService } from '../services/api';
+import { getErrorMessage } from '../utils/errorHandler';
 import Modal from './Modal';
 
 function QuickOnboard({ isOpen, onClose, onSuccess }) {
@@ -51,7 +52,7 @@ function QuickOnboard({ isOpen, onClose, onSuccess }) {
 
     } catch (error) {
       console.error('Onboarding error:', error);
-      const errorMessage = error.response?.data?.detail || 'Failed to onboard company. Please check the URL and try again.';
+      const errorMessage = getErrorMessage(error, 'Failed to onboard company. Please check the URL and try again.');
       toast.error(errorMessage);
       setStep('idle');
     } finally {

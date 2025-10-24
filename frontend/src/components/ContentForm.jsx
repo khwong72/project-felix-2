@@ -4,6 +4,7 @@ import { Sparkles, Wand2 } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
 import PlatformSelector from './PlatformSelector';
+import { getErrorMessage } from '../utils/errorHandler';
 
 function ContentForm() {
   const { selectedExecutive, isGenerating, setIsGenerating, setGeneratedContent, contentForm, setContentForm } = useStore();
@@ -49,7 +50,8 @@ function ContentForm() {
       setGeneratedContent(generatedContent);
       toast.success(`Content generated! (${result.iterations} iterations, confidence: ${(result.confidence_score * 100).toFixed(0)}%)`);
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Generation failed');
+      const errorMessage = getErrorMessage(error, 'Generation failed');
+      toast.error(errorMessage);
       console.error('Generation failed:', error);
     } finally {
       setIsGenerating(false);
