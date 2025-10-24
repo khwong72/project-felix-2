@@ -8,8 +8,18 @@ import VoiceTraining from './components/VoiceTraining';
 import ContentForm from './components/ContentForm';
 import ContentDisplay from './components/ContentDisplay';
 import PostCalendar from './components/PostCalendar';
-import TabNavigation from './components/TabNavigation';
+// Feature flag to test new TypeScript components
+const USE_NEW_COMPONENTS = import.meta.env.VITE_USE_NEW_COMPONENTS === 'true';
+console.log('USE_NEW_COMPONENTS:', USE_NEW_COMPONENTS);
+console.log('VITE_USE_NEW_COMPONENTS env var:', import.meta.env.VITE_USE_NEW_COMPONENTS);
+
+// Import both old and new versions
+import TabNavigationJSX from './components/TabNavigation';
+import TabNavigationTSX from './components/TabNavigation.tsx';
 import TagsEditor from './components/TagsEditor';
+
+// Use the appropriate version based on feature flag
+const TabNavigation = USE_NEW_COMPONENTS ? TabNavigationTSX : TabNavigationJSX;
 
 function App() {
   const { selectedProject, selectedExecutive, updateProject } = useStore();

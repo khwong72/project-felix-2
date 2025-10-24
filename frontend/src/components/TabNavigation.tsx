@@ -1,4 +1,3 @@
-import React from 'react'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { LucideIcon } from 'lucide-react'
 
