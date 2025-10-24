@@ -162,7 +162,7 @@ function ContentDisplay() {
           <button
             onClick={handleRegenerate}
             disabled={isRegenerating}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 bg-primary-700 text-white rounded-lg hover:bg-primary-800 transition-all transform hover:scale-105 shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <RefreshCw size={18} className={isRegenerating ? 'animate-spin' : ''} />
             {isRegenerating ? 'Regenerating...' : 'Regenerate'}
@@ -206,7 +206,7 @@ function ContentDisplay() {
         {/* Main Content */}
         <div className="p-5 bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl shadow-sm">
           <h3 className="font-semibold mb-3 text-gray-700 flex items-center gap-2">
-            <Sparkles size={16} className="text-purple-600" />
+            <Sparkles size={16} className="text-primary-700" />
             Content
           </h3>
           {isEditing ? (
@@ -236,14 +236,14 @@ function ContentDisplay() {
 
         {/* Metrics */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="relative overflow-hidden p-4 bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-200 rounded-xl">
+          <div className="relative overflow-hidden p-4 bg-gray-50 border-2 border-gray-200 rounded-xl">
             <div className="relative z-10">
-              <div className="text-sm text-purple-700 font-medium mb-1">Confidence</div>
-              <div className="text-3xl font-bold text-purple-900">
+              <div className="text-sm text-gray-700 font-medium mb-1">Confidence</div>
+              <div className="text-3xl font-bold text-gray-900">
                 {(generatedContent.confidence * 100).toFixed(0)}%
               </div>
             </div>
-            <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-purple-200 rounded-full opacity-20"></div>
+            <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-gray-200 rounded-full opacity-20"></div>
           </div>
 
           <div className="relative overflow-hidden p-4 bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200 rounded-xl">

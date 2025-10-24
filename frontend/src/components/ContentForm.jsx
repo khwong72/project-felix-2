@@ -70,15 +70,15 @@ function ContentForm() {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+      <h2 className="text-2xl font-bold mb-6 text-gray-900">
         Generate Content
       </h2>
 
-      <div className="mb-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-xl">
-        <p className="text-sm text-purple-900">
+      <div className="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-xl">
+        <p className="text-sm text-gray-900">
           <strong>Generating for:</strong> {selectedExecutive.name}
         </p>
-        <p className="text-xs text-purple-700 mt-1">{selectedExecutive.title}</p>
+        <p className="text-xs text-gray-600 mt-1">{selectedExecutive.title}</p>
       </div>
 
       <form onSubmit={handleGenerate} className="space-y-6">
@@ -126,7 +126,7 @@ function ContentForm() {
         <button
           type="submit"
           disabled={isGenerating}
-          className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:from-purple-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all"
+          className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary-700 text-white rounded-xl hover:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all"
         >
           <Sparkles size={20} />
           {isGenerating ? (

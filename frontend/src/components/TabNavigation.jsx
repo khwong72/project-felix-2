@@ -7,7 +7,7 @@ function TabNavigation({ tabs, activeTab, onTabChange }) {
           onClick={() => onTabChange(tab.id)}
           className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-md font-medium text-sm transition-all ${
             activeTab === tab.id
-              ? 'bg-white text-purple-700 shadow-sm'
+              ? 'bg-white text-primary-700 shadow-sm'
               : 'text-gray-600 hover:text-gray-900'
           }`}
         >

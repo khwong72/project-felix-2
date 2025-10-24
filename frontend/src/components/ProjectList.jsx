@@ -103,7 +103,7 @@ function ProjectList() {
         {/* Primary CTA - Quick Onboard */}
         <button
           onClick={() => setShowQuickOnboard(true)}
-          className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl hover:from-purple-700 hover:to-indigo-700 transition-all transform hover:scale-[1.02] shadow-lg font-semibold text-base group"
+          className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-primary-700 text-white rounded-xl hover:bg-primary-800 transition-all transform hover:scale-[1.02] shadow-lg font-semibold text-base group"
         >
           <Zap size={22} className="group-hover:rotate-12 transition-transform" />
           Quick Onboard Company
@@ -126,20 +126,20 @@ function ProjectList() {
             onClick={() => selectProject(project)}
             className={`group relative p-4 rounded-xl cursor-pointer transition-all ${
               selectedProject?.id === project.id
-                ? 'bg-gradient-to-r from-purple-50 to-indigo-50 border-2 border-purple-300 shadow-md'
+                ? 'bg-gray-50 border-2 border-gray-300 shadow-md'
                 : 'bg-white/60 backdrop-blur-sm border-2 border-gray-200 hover:border-purple-200 hover:shadow-md'
             }`}
           >
             <div className="flex items-start gap-3">
               <div className={`p-2 rounded-lg ${
                 selectedProject?.id === project.id
-                  ? 'bg-purple-100'
-                  : 'bg-gray-100 group-hover:bg-purple-50'
+                  ? 'bg-gray-200'
+                  : 'bg-gray-100 group-hover:bg-gray-150'
               }`}>
                 <Building2 className={`${
                   selectedProject?.id === project.id
-                    ? 'text-purple-600'
-                    : 'text-gray-600 group-hover:text-purple-600'
+                    ? 'text-primary-700'
+                    : 'text-gray-600 group-hover:text-primary-600'
                 }`} size={20} />
               </div>
               <div className="flex-1 min-w-0">
@@ -169,14 +169,14 @@ function ProjectList() {
 
       {projects.length === 0 && (
         <div className="text-center py-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-100 to-indigo-100 rounded-full mb-4">
-            <Zap className="text-purple-600" size={32} />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
+            <Zap className="text-primary-700" size={32} />
           </div>
           <p className="text-gray-900 font-semibold mb-2">No projects yet</p>
           <p className="text-sm text-gray-500 mb-4">Get started in seconds with Quick Onboard</p>
           <button
             onClick={() => setShowQuickOnboard(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-md font-medium"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-700 text-white rounded-lg hover:bg-primary-800 transition-all transform hover:scale-105 shadow-md font-medium"
           >
             <Zap size={18} />
             Quick Onboard Company
@@ -236,7 +236,7 @@ function ProjectList() {
             <button
               type="submit"
               disabled={creating}
-              className="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2 px-4 rounded-lg hover:from-purple-700 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex-1 bg-primary-700 text-white py-2 px-4 rounded-lg hover:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {creating ? 'Creating...' : 'Create Project'}
             </button>
