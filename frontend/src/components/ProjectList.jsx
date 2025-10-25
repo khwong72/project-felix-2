@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Plus, Building2, Briefcase, Zap, Trash2 } from 'lucide-react';
+import { Plus, Building2, Briefcase, Zap, Trash2, Loader2 } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
 import Modal from './Modal';
@@ -88,7 +88,7 @@ function ProjectList() {
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+        <Loader2 className="animate-spin text-gray-600" size={32} />
       </div>
     );
   }

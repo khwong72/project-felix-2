@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Calendar, Linkedin, Twitter, Loader2, ChevronLeft, ChevronRight, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, Loader2, ChevronLeft, ChevronRight, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
+import { Button } from '@/components/ui/button';
 
 function PostCalendar() {
   const { selectedExecutive } = useStore();
@@ -161,14 +162,13 @@ function PostCalendar() {
             <RefreshCw size={18} className={refreshing ? 'animate-spin' : ''} />
             {refreshing ? 'Testing...' : 'TEST (1 post)'}
           </button>
-          <button
+          <Button
             onClick={handleRefreshPosts}
             disabled={refreshing}
-            className="btn-primary"
           >
             <RefreshCw size={18} className={refreshing ? 'animate-spin' : ''} />
             {refreshing ? 'Checking News...' : 'Check News & Generate'}
-          </button>
+          </Button>
           <div className="flex items-center gap-2 border-l border-gray-300 pl-3">
             <button
               onClick={() => setDaysAhead(Math.max(1, daysAhead - 7))}
@@ -209,7 +209,6 @@ function PostCalendar() {
               : 'bg-white border-gray-300 text-gray-700 hover:border-gray-400'
           }`}
         >
-          <Linkedin size={16} />
           LinkedIn
         </button>
         <button
@@ -220,7 +219,6 @@ function PostCalendar() {
               : 'bg-white border-gray-300 text-gray-700 hover:border-gray-400'
           }`}
         >
-          <Twitter size={16} />
           Twitter
         </button>
       </div>
@@ -300,7 +298,6 @@ function PostCalendar() {
                   {platforms.linkedin && platforms.linkedin.length > 0 && (
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <Linkedin size={16} className="text-blue-600" />
                         <span className="text-sm font-semibold text-blue-900">
                           LinkedIn ({platforms.linkedin.length})
                         </span>
@@ -354,7 +351,6 @@ function PostCalendar() {
                   {platforms.twitter && platforms.twitter.length > 0 && (
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <Twitter size={16} className="text-black" />
                         <span className="text-sm font-semibold text-gray-900">
                           Twitter ({platforms.twitter.length})
                         </span>

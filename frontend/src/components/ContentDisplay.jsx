@@ -1,10 +1,11 @@
-import { Copy, CheckCircle, Sparkles, TrendingUp, RotateCcw, DollarSign, Edit2, RefreshCw, Send, Linkedin, Twitter } from 'lucide-react';
+import { Copy, CheckCircle, Sparkles, TrendingUp, RotateCcw, DollarSign, Edit2, RefreshCw, Send } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import useStore from '../store/useStore';
 import apiService from '../services/api';
 import { getErrorMessage } from '../utils/errorHandler';
 import PlatformSelector from './PlatformSelector';
+import { Button } from '@/components/ui/button';
 
 function ContentDisplay() {
   const { generatedContent, selectedExecutive, contentForm, setGeneratedContent } = useStore();
@@ -131,7 +132,6 @@ function ContentDisplay() {
           ? 'bg-blue-100 text-blue-700 border border-blue-300'
           : 'bg-black text-white border border-gray-700'
       }`}>
-        {isLinkedIn ? <Linkedin size={14} /> : <Twitter size={14} />}
         {isLinkedIn ? 'LinkedIn' : 'Twitter'}
       </span>
     );
@@ -147,44 +147,41 @@ function ContentDisplay() {
           <PlatformBadge platform={generatedPlatform} />
         </div>
         <div className="flex gap-2">
-          <button
+          <Button
             onClick={handleEdit}
-            className="btn-primary"
           >
             <Edit2 size={18} />
             {isEditing ? 'Save' : 'Edit'}
-          </button>
+          </Button>
           {isEditing && (
-            <button
+            <Button
               onClick={handleCancelEdit}
-              className="btn-secondary"
+              variant="outline"
             >
               Cancel
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             onClick={handleRegenerate}
             disabled={isRegenerating}
-            className="btn-primary"
           >
             <RefreshCw size={18} className={isRegenerating ? 'animate-spin' : ''} />
             {isRegenerating ? 'Regenerating...' : 'Regenerate'}
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handleCopy}
-            className="btn-primary"
           >
             {copied ? <CheckCircle size={18} /> : <Copy size={18} />}
             {copied ? 'Copied!' : 'Copy'}
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handlePublish}
             disabled={isPublishing}
-            className="btn-destructive"
+            variant="destructive"
           >
             <Send size={18} />
             {isPublishing ? 'Publishing...' : 'Publish'}
-          </button>
+          </Button>
         </div>
       </div>
 

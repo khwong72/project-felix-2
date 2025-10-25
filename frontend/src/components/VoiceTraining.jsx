@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Plus, FileText, Trash2, Calendar, Sparkles, Loader2, Linkedin, Twitter } from 'lucide-react';
+import { Plus, FileText, Trash2, Calendar, Sparkles, Loader2 } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
 import { getErrorMessage } from '../utils/errorHandler';
 import Modal from './Modal';
 import ScrapingStatus from './ScrapingStatus';
+import { Button } from '@/components/ui/button';
 
 function VoiceTraining() {
   const { selectedExecutive } = useStore();
@@ -165,7 +166,7 @@ function VoiceTraining() {
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <Loader2 className="animate-spin text-gray-600" size={32} />
       </div>
     );
   }
@@ -181,52 +182,48 @@ function VoiceTraining() {
         </div>
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-2 gap-2">
-            {selectedExecutive?.linkedin_url && (
-              <button
-                onClick={handleScrapeLinkedIn}
-                disabled={scraping || scrapingStatus?.scraping_status === 'in_progress'}
-                className="btn-primary"
-              >
-                {scraping || scrapingStatus?.scraping_status === 'in_progress' ? (
-                  <>
-                    <Loader2 size={18} className="animate-spin" />
-                    Scraping...
-                  </>
-                ) : (
-                  <>
-                    <Linkedin size={18} />
-                    Scrape LinkedIn
-                  </>
-                )}
-              </button>
-            )}
-            {selectedExecutive?.twitter_url && (
-              <button
-                onClick={handleScrapeTwitter}
-                disabled={scraping || scrapingStatus?.scraping_status === 'in_progress'}
-                className="btn-primary"
-              >
-                {scraping || scrapingStatus?.scraping_status === 'in_progress' ? (
-                  <>
-                    <Loader2 size={18} className="animate-spin" />
-                    Scraping...
-                  </>
-                ) : (
-                  <>
-                    <Twitter size={18} />
-                    Scrape Twitter
-                  </>
-                )}
-              </button>
-            )}
+            <Button
+              onClick={handleScrapeLinkedIn}
+              disabled={!selectedExecutive?.linkedin_url || scraping || scrapingStatus?.scraping_status === 'in_progress'}
+              variant={selectedExecutive?.linkedin_url ? "default" : "outline"}
+            >
+              {scraping || scrapingStatus?.scraping_status === 'in_progress' ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Scraping...
+                </>
+              ) : (
+                <>
+                  {selectedExecutive?.linkedin_url ? 'Scrape LinkedIn' : 'No LinkedIn URL'}
+                </>
+              )}
+            </Button>
+            
+            <Button
+              onClick={handleScrapeTwitter}
+              disabled={!selectedExecutive?.twitter_url || scraping || scrapingStatus?.scraping_status === 'in_progress'}
+              variant={selectedExecutive?.twitter_url ? "default" : "outline"}
+            >
+              {scraping || scrapingStatus?.scraping_status === 'in_progress' ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Scraping...
+                </>
+              ) : (
+                <>
+                  {selectedExecutive?.twitter_url ? 'Scrape Twitter' : 'No Twitter URL'}
+                </>
+              )}
+            </Button>
           </div>
-          <button
+          <Button
             onClick={() => setShowModal(true)}
-            className="btn-secondary w-full"
+            variant="outline"
+            className="w-full"
           >
             <Plus size={18} />
             Add Manually
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -352,20 +349,20 @@ function VoiceTraining() {
           </div>
 
           <div className="flex gap-3 pt-4">
-            <button
+            <Button
               type="submit"
               disabled={creating}
-              className="flex-1 btn-primary"
+              className="flex-1"
             >
               {creating ? 'Adding...' : 'Add Sample Post'}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => setShowModal(false)}
-              className="btn-secondary"
+              variant="outline"
             >
               Cancel
-            </button>
+            </Button>
           </div>
         </form>
       </Modal>

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Plus, User, Linkedin, Twitter, RefreshCw } from 'lucide-react';
+import { Plus, User, RefreshCw, Loader2 } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
 import Modal from './Modal';
 import ScrapingStatus from './ScrapingStatus';
+import { Button } from '@/components/ui/button';
 
 function ExecutiveList() {
   const { selectedProject, executives, setExecutives, selectExecutive, selectedExecutive } = useStore();
@@ -96,7 +97,7 @@ function ExecutiveList() {
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+        <Loader2 className="animate-spin text-gray-600" size={32} />
       </div>
     );
   }
@@ -105,13 +106,12 @@ function ExecutiveList() {
     <div className="p-6">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-gray-900">Executives</h2>
-        <button
+        <Button
           onClick={() => setShowModal(true)}
-          className="btn-primary"
         >
           <Plus size={18} />
           New
-        </button>
+        </Button>
       </div>
 
       <div className="space-y-3">
@@ -155,7 +155,6 @@ function ExecutiveList() {
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700"
                       >
-                        <Linkedin size={12} />
                         LinkedIn
                       </a>
                     )}
@@ -167,7 +166,6 @@ function ExecutiveList() {
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 text-xs text-black hover:text-gray-700"
                       >
-                        <Twitter size={12} />
                         Twitter
                       </a>
                     )}
@@ -268,20 +266,20 @@ function ExecutiveList() {
           </div>
 
           <div className="flex gap-3 pt-4">
-            <button
+            <Button
               type="submit"
               disabled={creating}
-              className="flex-1 btn-primary"
+              className="flex-1"
             >
               {creating ? 'Creating...' : 'Create Executive'}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => setShowModal(false)}
-              className="btn-secondary"
+              variant="outline"
             >
               Cancel
-            </button>
+            </Button>
           </div>
         </form>
       </Modal>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { X, Plus, Tag, Save, Edit2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { apiService } from '../services/api';
+import { Button } from '@/components/ui/button';
 
 function TagsEditor({ project, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -81,13 +82,14 @@ function TagsEditor({ project, onUpdate }) {
           </span>
         </div>
         {!isEditing && (
-          <button
+          <Button
             onClick={() => setIsEditing(true)}
-            className="btn-ghost btn-sm"
+            variant="ghost"
+            size="sm"
           >
             <Edit2 size={14} />
             Edit
-          </button>
+          </Button>
         )}
       </div>
 
@@ -137,33 +139,35 @@ function TagsEditor({ project, onUpdate }) {
               placeholder="Add a tag (e.g., AI, Healthcare, Marketing)"
               className="flex-1 form-input text-sm"
             />
-            <button
+            <Button
               onClick={handleAddTag}
               disabled={!newTag.trim()}
-              className="btn-primary btn-sm"
+              size="sm"
             >
               <Plus size={16} />
               Add
-            </button>
+            </Button>
           </div>
 
           {/* Action Buttons */}
           <div className="flex gap-2">
-            <button
+            <Button
               onClick={handleSave}
               disabled={saving || tags.length === 0}
-              className="flex-1 btn-primary btn-sm"
+              className="flex-1"
+              size="sm"
             >
               <Save size={16} />
               {saving ? 'Saving...' : 'Save Tags'}
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={handleCancel}
               disabled={saving}
-              className="btn-secondary btn-sm"
+              variant="outline"
+              size="sm"
             >
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       )}
