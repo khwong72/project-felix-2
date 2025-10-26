@@ -138,25 +138,30 @@ function ContentDisplay() {
   };
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center gap-3">
-          <h2 className="text-2xl font-bold text-gray-900">
+    <div className="p-4 md:p-6">
+      {/* Header Section - Responsive */}
+      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
             Generated Content
           </h2>
           <PlatformBadge platform={generatedPlatform} />
         </div>
-        <div className="flex gap-2">
+        
+        {/* Action Buttons - Responsive Grid */}
+        <div className="flex flex-wrap gap-2">
           <Button
             onClick={handleEdit}
+            className="flex-shrink-0"
           >
             <Edit2 size={18} />
-            {isEditing ? 'Save' : 'Edit'}
+            <span className="hidden sm:inline">{isEditing ? 'Save' : 'Edit'}</span>
           </Button>
           {isEditing && (
             <Button
               onClick={handleCancelEdit}
               variant="outline"
+              className="flex-shrink-0"
             >
               Cancel
             </Button>
@@ -164,36 +169,39 @@ function ContentDisplay() {
           <Button
             onClick={handleRegenerate}
             disabled={isRegenerating}
+            className="flex-shrink-0"
           >
             <RefreshCw size={18} className={isRegenerating ? 'animate-spin' : ''} />
-            {isRegenerating ? 'Regenerating...' : 'Regenerate'}
+            <span className="hidden sm:inline">{isRegenerating ? 'Regenerating...' : 'Regenerate'}</span>
           </Button>
           <Button
             onClick={handleCopy}
+            className="flex-shrink-0"
           >
             {copied ? <CheckCircle size={18} /> : <Copy size={18} />}
-            {copied ? 'Copied!' : 'Copy'}
+            <span className="hidden sm:inline">{copied ? 'Copied!' : 'Copy'}</span>
           </Button>
           <Button
             onClick={handlePublish}
             disabled={isPublishing}
             variant="destructive"
+            className="flex-shrink-0"
           >
             <Send size={18} />
-            {isPublishing ? 'Publishing...' : 'Publish'}
+            <span className="hidden sm:inline">{isPublishing ? 'Publishing...' : 'Publish'}</span>
           </Button>
         </div>
       </div>
 
-      <div className="space-y-6">
-        {/* Platform Selector for Publishing */}
+      <div className="space-y-4 md:space-y-6">
+        {/* Platform Selector for Publishing - Responsive */}
         <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex-shrink-0">
               <h3 className="font-semibold text-orange-900 mb-1">Publish To</h3>
               <p className="text-xs text-orange-700">Select the platform where you want to publish this content</p>
             </div>
-            <div className="w-80">
+            <div className="w-full sm:w-auto sm:min-w-[280px] sm:max-w-[320px]">
               <PlatformSelector
                 value={publishPlatform}
                 onChange={setPublishPlatform}
@@ -204,7 +212,7 @@ function ContentDisplay() {
         </div>
 
         {/* Main Content */}
-        <div className="p-5 bg-white border-2 border-gray-200 rounded-lg shadow-sm">
+        <div className="p-4 md:p-5 bg-white border-2 border-gray-200 rounded-lg shadow-sm">
           <h3 className="font-semibold mb-3 text-gray-700 flex items-center gap-2">
             <Sparkles size={16} className="text-primary-700" />
             Content
@@ -213,11 +221,11 @@ function ContentDisplay() {
             <textarea
               value={editedContent}
               onChange={(e) => setEditedContent(e.target.value)}
-              className="form-textarea min-h-[300px] text-gray-800 leading-relaxed resize-y"
+              className="form-textarea min-h-[300px] text-gray-800 leading-relaxed resize-y w-full"
               placeholder="Edit your content here..."
             />
           ) : (
-            <div className="whitespace-pre-wrap text-gray-800 leading-relaxed">
+            <div className="whitespace-pre-wrap text-gray-800 leading-relaxed text-sm md:text-base">
               {generatedContent.content}
             </div>
           )}
@@ -225,79 +233,79 @@ function ContentDisplay() {
 
         {/* Hook */}
         {generatedContent.hook && (
-          <div className="p-5 bg-blue-50 border-2 border-blue-200 rounded-lg">
+          <div className="p-4 md:p-5 bg-blue-50 border-2 border-blue-200 rounded-lg">
             <h3 className="font-semibold mb-3 text-blue-800 flex items-center gap-2">
               <TrendingUp size={16} />
               Suggested Hook
             </h3>
-            <p className="text-blue-900 font-medium">{generatedContent.hook}</p>
+            <p className="text-blue-900 font-medium text-sm md:text-base">{generatedContent.hook}</p>
           </div>
         )}
 
-        {/* Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="relative overflow-hidden p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+        {/* Metrics - Enhanced Responsive Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <div className="relative overflow-hidden p-3 md:p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
             <div className="relative z-10">
-              <div className="text-sm text-gray-700 font-medium mb-1">Confidence</div>
-              <div className="text-3xl font-bold text-gray-900">
+              <div className="text-xs md:text-sm text-gray-700 font-medium mb-1">Confidence</div>
+              <div className="text-2xl md:text-3xl font-bold text-gray-900">
                 {(generatedContent.confidence * 100).toFixed(0)}%
               </div>
             </div>
-            <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-gray-200 rounded-full opacity-20"></div>
+            <div className="absolute -right-2 -bottom-2 w-16 h-16 md:w-20 md:h-20 bg-gray-200 rounded-full opacity-20"></div>
           </div>
 
-          <div className="relative overflow-hidden p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+          <div className="relative overflow-hidden p-3 md:p-4 bg-green-50 border-2 border-green-200 rounded-lg">
             <div className="relative z-10">
-              <div className="text-sm text-green-700 font-medium mb-1">Burstiness</div>
-              <div className="text-3xl font-bold text-green-900">
+              <div className="text-xs md:text-sm text-green-700 font-medium mb-1">Burstiness</div>
+              <div className="text-2xl md:text-3xl font-bold text-green-900">
                 {generatedContent.burstiness?.toFixed(1)}
               </div>
             </div>
-            <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-green-200 rounded-full opacity-20"></div>
+            <div className="absolute -right-2 -bottom-2 w-16 h-16 md:w-20 md:h-20 bg-green-200 rounded-full opacity-20"></div>
           </div>
 
-          <div className="relative overflow-hidden p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
+          <div className="relative overflow-hidden p-3 md:p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
             <div className="relative z-10">
-              <div className="text-sm text-orange-700 font-medium mb-1 flex items-center gap-1">
-                <RotateCcw size={14} />
-                Iterations
+              <div className="text-xs md:text-sm text-orange-700 font-medium mb-1 flex items-center gap-1">
+                <RotateCcw size={12} className="md:w-3.5 md:h-3.5" />
+                <span>Iterations</span>
               </div>
-              <div className="text-3xl font-bold text-orange-900">
+              <div className="text-2xl md:text-3xl font-bold text-orange-900">
                 {generatedContent.iterations}
               </div>
             </div>
-            <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-orange-200 rounded-full opacity-20"></div>
+            <div className="absolute -right-2 -bottom-2 w-16 h-16 md:w-20 md:h-20 bg-orange-200 rounded-full opacity-20"></div>
           </div>
 
-          <div className="relative overflow-hidden p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+          <div className="relative overflow-hidden p-3 md:p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
             <div className="relative z-10">
-              <div className="text-sm text-gray-700 font-medium mb-1 flex items-center gap-1">
-                <DollarSign size={14} />
-                Cost
+              <div className="text-xs md:text-sm text-gray-700 font-medium mb-1 flex items-center gap-1">
+                <DollarSign size={12} className="md:w-3.5 md:h-3.5" />
+                <span>Cost</span>
               </div>
-              <div className="text-3xl font-bold text-gray-900">
+              <div className="text-2xl md:text-3xl font-bold text-gray-900">
                 ${generatedContent.cost_usd?.toFixed(3)}
               </div>
             </div>
-            <div className="absolute -right-2 -bottom-2 w-20 h-20 bg-gray-200 rounded-full opacity-20"></div>
+            <div className="absolute -right-2 -bottom-2 w-16 h-16 md:w-20 md:h-20 bg-gray-200 rounded-full opacity-20"></div>
           </div>
         </div>
 
         {/* Facts */}
         {generatedContent.facts && generatedContent.facts.length > 0 && (
-          <div className="p-5 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
-            <h3 className="font-semibold mb-3 text-emerald-800">Fact Checked Claims</h3>
+          <div className="p-4 md:p-5 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
+            <h3 className="font-semibold mb-3 text-emerald-800 text-sm md:text-base">Fact Checked Claims</h3>
             <ul className="space-y-3">
               {generatedContent.facts.map((fact, index) => (
-                <li key={index} className="text-sm text-emerald-900">
+                <li key={index} className="text-xs md:text-sm text-emerald-900">
                   <div className="flex items-start gap-2">
                     <CheckCircle size={16} className="text-emerald-600 mt-0.5 flex-shrink-0" />
-                    <div className="flex-1">
-                      <div className="font-medium">{typeof fact === 'string' ? fact : fact.claim}</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium break-words">{typeof fact === 'string' ? fact : fact.claim}</div>
                       {typeof fact === 'object' && fact.confidence !== undefined && (
-                        <div className="text-xs text-emerald-700 mt-1">
-                          Confidence: {(fact.confidence * 100).toFixed(0)}%
-                          {fact.type && <span className="ml-2">• {fact.type}</span>}
+                        <div className="text-xs text-emerald-700 mt-1 flex flex-wrap items-center gap-1">
+                          <span>Confidence: {(fact.confidence * 100).toFixed(0)}%</span>
+                          {fact.type && <span>• {fact.type}</span>}
                         </div>
                       )}
                     </div>
@@ -310,11 +318,11 @@ function ContentDisplay() {
 
         {/* Style Issues */}
         {generatedContent.style_issues && generatedContent.style_issues.length > 0 && (
-          <div className="p-5 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
-            <h3 className="font-semibold mb-3 text-yellow-800">⚠️ Style Issues Found</h3>
+          <div className="p-4 md:p-5 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
+            <h3 className="font-semibold mb-3 text-yellow-800 text-sm md:text-base">⚠️ Style Issues Found</h3>
             <ul className="space-y-2">
               {generatedContent.style_issues.map((issue, index) => (
-                <li key={index} className="text-sm text-yellow-900">
+                <li key={index} className="text-xs md:text-sm text-yellow-900 break-words">
                   • {issue}
                 </li>
               ))}
