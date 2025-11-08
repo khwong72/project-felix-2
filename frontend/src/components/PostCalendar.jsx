@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Calendar, Loader2, ChevronLeft, ChevronRight, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, Loader2, ChevronLeft, ChevronRight, RefreshCw, ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
 import useStore from '../store/useStore';
 import { apiService } from '../services/api';
 import { Button } from '@/components/ui/button';
@@ -101,6 +101,24 @@ function PostCalendar() {
       }
       return newSet;
     });
+  };
+
+  const handleDeletePost = async (postId, postTopic) => {
+    // Confirm deletion
+    if (!window.confirm(`Delete this post?\n\nTopic: ${postTopic}`)) {
+      return;
+    }
+
+    try {
+      await apiService.deleteGeneratedPost(postId);
+      toast.success('Post deleted successfully');
+      
+      // Reload calendar to show updated posts
+      await loadCalendar();
+    } catch (error) {
+      toast.error('Failed to delete post');
+      console.error('Failed to delete post:', error);
+    }
   };
 
   if (!selectedExecutive) {
@@ -324,22 +342,31 @@ function PostCalendar() {
                                     </span>
                                   )}
                                 </div>
-                                <button
-                                  onClick={() => togglePostExpand(post.id)}
-                                  className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 hover:bg-blue-100 px-2 py-1 rounded transition-colors"
-                                >
-                                  {isExpanded ? (
-                                    <>
-                                      <ChevronUp size={12} />
-                                      Show less
-                                    </>
-                                  ) : (
-                                    <>
-                                      <ChevronDown size={12} />
-                                      Show more
-                                    </>
-                                  )}
-                                </button>
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    onClick={() => handleDeletePost(post.id, post.topic)}
+                                    className="flex items-center gap-1 text-xs text-red-600 hover:text-red-800 hover:bg-red-100 px-2 py-1 rounded transition-colors"
+                                    title="Delete post"
+                                  >
+                                    <Trash2 size={12} />
+                                  </button>
+                                  <button
+                                    onClick={() => togglePostExpand(post.id)}
+                                    className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 hover:bg-blue-100 px-2 py-1 rounded transition-colors"
+                                  >
+                                    {isExpanded ? (
+                                      <>
+                                        <ChevronUp size={12} />
+                                        Show less
+                                      </>
+                                    ) : (
+                                      <>
+                                        <ChevronDown size={12} />
+                                        Show more
+                                      </>
+                                    )}
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           );
@@ -377,22 +404,31 @@ function PostCalendar() {
                                     </span>
                                   )}
                                 </div>
-                                <button
-                                  onClick={() => togglePostExpand(post.id)}
-                                  className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-900 hover:bg-gray-200 px-2 py-1 rounded transition-colors"
-                                >
-                                  {isExpanded ? (
-                                    <>
-                                      <ChevronUp size={12} />
-                                      Show less
-                                    </>
-                                  ) : (
-                                    <>
-                                      <ChevronDown size={12} />
-                                      Show more
-                                    </>
-                                  )}
-                                </button>
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    onClick={() => handleDeletePost(post.id, post.topic)}
+                                    className="flex items-center gap-1 text-xs text-red-600 hover:text-red-800 hover:bg-red-100 px-2 py-1 rounded transition-colors"
+                                    title="Delete post"
+                                  >
+                                    <Trash2 size={12} />
+                                  </button>
+                                  <button
+                                    onClick={() => togglePostExpand(post.id)}
+                                    className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-900 hover:bg-gray-200 px-2 py-1 rounded transition-colors"
+                                  >
+                                    {isExpanded ? (
+                                      <>
+                                        <ChevronUp size={12} />
+                                        Show less
+                                      </>
+                                    ) : (
+                                      <>
+                                        <ChevronDown size={12} />
+                                        Show more
+                                      </>
+                                    )}
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           );

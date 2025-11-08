@@ -130,6 +130,12 @@ export const apiService = {
     );
     return response.data;
   },
+
+  // Delete a generated post
+  deleteGeneratedPost: async (postId) => {
+    await api.delete(`/api/posts/${postId}`);
+    // 204 NO CONTENT means success with no body
+  },
 };
 
 export default api;

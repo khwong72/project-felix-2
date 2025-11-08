@@ -316,13 +316,13 @@ async def get_post_calendar(
     }
 )
 async def get_post(
-    post_id: UUID
+    post_id: int
 ) -> GeneratedPostResponse:
     """
     Get a specific generated post by ID.
 
     Args:
-        post_id: UUID of the post
+        post_id: Integer ID of the post
 
     Returns:
         GeneratedPostResponse: Post data
@@ -333,7 +333,7 @@ async def get_post(
         # Get post
         result = supabase.table("generated_posts")\
             .select("*")\
-            .eq("id", str(post_id))\
+            .eq("id", post_id)\
             .execute()
 
         if not result.data or len(result.data) == 0:
@@ -365,14 +365,14 @@ async def get_post(
     }
 )
 async def update_post(
-    post_id: UUID,
+    post_id: int,
     post_update: GeneratedPostUpdate
 ) -> GeneratedPostResponse:
     """
     Update a generated post.
 
     Args:
-        post_id: UUID of the post
+        post_id: Integer ID of the post
         post_update: Fields to update
 
     Returns:
@@ -384,7 +384,7 @@ async def update_post(
         # Verify post exists
         check_result = supabase.table("generated_posts")\
             .select("id")\
-            .eq("id", str(post_id))\
+            .eq("id", post_id)\
             .execute()
 
         if not check_result.data or len(check_result.data) == 0:
@@ -425,7 +425,7 @@ async def update_post(
         # Update post
         result = supabase.table("generated_posts")\
             .update(update_data)\
-            .eq("id", str(post_id))\
+            .eq("id", post_id)\
             .execute()
 
         if not result.data or len(result.data) == 0:
@@ -438,7 +438,7 @@ async def update_post(
         logger.info(
             f"Updated post",
             extra={
-                "post_id": str(post_id)
+                "post_id": post_id
             }
         )
 
@@ -463,13 +463,13 @@ async def update_post(
     }
 )
 async def delete_post(
-    post_id: UUID
+    post_id: int
 ) -> None:
     """
     Delete a generated post.
 
     Args:
-        post_id: UUID of the post
+        post_id: Integer ID of the post
     """
     try:
         supabase = get_supabase()
@@ -477,7 +477,7 @@ async def delete_post(
         # Verify post exists
         check_result = supabase.table("generated_posts")\
             .select("id")\
-            .eq("id", str(post_id))\
+            .eq("id", post_id)\
             .execute()
 
         if not check_result.data or len(check_result.data) == 0:
@@ -489,7 +489,7 @@ async def delete_post(
         # Delete post
         result = supabase.table("generated_posts")\
             .delete()\
-            .eq("id", str(post_id))\
+            .eq("id", post_id)\
             .execute()
 
         if not result.data or len(result.data) == 0:
@@ -501,7 +501,7 @@ async def delete_post(
         logger.info(
             f"Deleted post",
             extra={
-                "post_id": str(post_id)
+                "post_id": post_id
             }
         )
 
