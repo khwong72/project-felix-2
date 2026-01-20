@@ -1,4 +1,72 @@
-<!-- 3689cc2a-753b-4590-aa03-b00b22914dd0 beb8e0c4-1cd3-4f2a-9fa3-3d5c1c542396 -->
+---
+name: Frontend Modernization Plan for Flywheel
+overview: ""
+todos:
+  - id: 9853fa16-4ad1-4759-9820-5beaa45e31f1
+    content: Create frontend-stable branch and document current component APIs, take screenshots of current UI for reference
+    status: pending
+  - id: 4b5c9f2e-4a58-47bd-ab40-aa24f7495ea4
+    content: Add TypeScript to project with allowJs:true, configure tsconfig.json to work alongside existing JSX files
+    status: pending
+  - id: 45a88ad4-d87b-461d-8353-4795c3de51c7
+    content: Create comprehensive type definitions in src/types/ for API responses, store state, and business entities
+    status: pending
+  - id: 9d2207c8-a258-4da3-975a-14ff73dba715
+    content: Install shadcn/ui CLI and configure with components.json, ensuring ui/ folder doesn't conflict with existing code
+    status: pending
+  - id: e7b98001-b203-4ca6-ac28-606fcf9c7b07
+    content: Install core shadcn components (button, card, dialog, form, input, select, tabs, sidebar-07, skeleton)
+    status: pending
+  - id: f847afdc-4334-4a57-b8ef-ccd340e0c7ac
+    content: Update tailwind.config.js to use shadcn neutral color palette, removing purple/pink gradients
+    status: pending
+  - id: c501861d-8161-495a-a136-c2015b9a5fbe
+    content: Create a /playground route to test new shadcn components without affecting existing pages
+    status: pending
+  - id: 219f81e7-55b2-4c60-92e0-53af01da325b
+    content: Create src/components-new/ folder structure with ui/, layouts/, features/, and common/ subdirectories
+    status: pending
+  - id: bfd5f1cb-1e79-4162-9957-b55133a10c82
+    content: Create new TypeScript version of ProjectList in components-new/ with shadcn Card components, keeping original intact
+    status: pending
+  - id: 5fafc96e-b282-470f-b438-000287f6b25a
+    content: Create new TypeScript version of ExecutiveList in components-new/ using shadcn components
+    status: pending
+  - id: d554f9cd-f32b-425f-9b7b-70661c7542a6
+    content: Create new TypeScript version of ContentForm with React Hook Form and shadcn form components
+    status: pending
+  - id: 5cf60cfa-38bf-4b4b-a5ce-ed29109455b9
+    content: Install react-hook-form, @hookform/resolvers, and zod for form validation
+    status: pending
+  - id: 190bb7c7-ca39-40a9-9d3d-8dab69a3a896
+    content: Implement new responsive layout using shadcn sidebar-07 component in components-new/layouts/
+    status: pending
+  - id: 67f0dc5f-6faf-490e-991e-4ff7e0bc3bb3
+    content: Extract business logic into custom hooks (useProjects, useExecutives, useContentGeneration) in src/hooks/
+    status: pending
+  - id: 6c0d7e36-91eb-4ddb-b040-ad6d3675d415
+    content: Create environment variable or feature flag to switch between old and new components for A/B testing
+    status: pending
+  - id: 95c1f8c3-f6d8-49f1-b618-baeb8aae7c99
+    content: Thoroughly test all new components in playground and ensure feature parity with existing ones
+    status: pending
+  - id: f1b5a5cf-f27f-4a44-9e91-013a1100a106
+    content: Gradually replace old components with new ones, one at a time, with ability to rollback
+    status: pending
+  - id: 7b4ac9b9-3541-417d-b8de-90b6c68cc585
+    content: Implement loading skeleton screens using shadcn Skeleton component for better UX
+    status: pending
+  - id: a643ac12-d08a-470c-b5dc-abff93ed0ed6
+    content: Add React error boundaries to gracefully handle component failures
+    status: pending
+  - id: 6d996a18-af40-4126-ae07-f5ba79bc7085
+    content: After all components are migrated and stable, remove old JSX components and components/ folder
+    status: pending
+  - id: af132737-6b73-4a1a-acbd-af103626cc09
+    content: Configure Storybook for component documentation and isolated testing (optional)
+    status: pending
+---
+
 # Frontend Modernization Plan for Flywheel
 
 ## Current State Analysis
@@ -233,6 +301,7 @@ This modernization will transform the application into a professional, maintaina
 ## Current Progress Report (October 23, 2024)
 
 ### ✅ Completed Tasks
+
 - [x] ✅ Create frontend-stable branch and document current component APIs
 - [x] ✅ Add TypeScript to project with allowJs:true, configure tsconfig.json
 - [x] ✅ Create comprehensive type definitions in src/types/ for all entities
@@ -245,6 +314,7 @@ This modernization will transform the application into a professional, maintaina
 - [x] ✅ Set up lib/utils.ts with cn() utility function
 
 ### 📊 Progress: ~25% Complete
+
 - Foundation (TypeScript, shadcn, types): ✅ 100%
 - Component Migration: 🔄 10% (1 of 10+ components)
 - Layout Overhaul: ⏳ 0%
@@ -255,50 +325,66 @@ This modernization will transform the application into a professional, maintaina
 ## 🎯 IMMEDIATE NEXT STEPS (Priority Order)
 
 ### Step 1: Create Playground Route 🧪
+
 **Why:** Safe testing environment without breaking production
+
 ```typescript
 // Create: src/pages/Playground.tsx
 // Add route to test new components in isolation
 // Include component showcase and testing area
 ```
+
 **Action:** Create `/playground` route with examples of shadcn components
 
 ### Step 2: Convert ContentForm Component 📝 
+
 **Why:** Highest UX impact - where users generate AI content
+
 ```typescript
 // Current: src/components/ContentForm.jsx (complex form logic)
 // New: src/components/ContentForm.tsx
 // Use: React Hook Form + Zod + shadcn Form components
 ```
+
 **Features to add:**
+
 - Form validation with Zod schemas
 - Better error messages
 - Auto-save drafts
 - Loading states while generating
 
 ### Step 3: Convert ProjectList Component 📁
+
 **Why:** Core navigation - users interact with this constantly
+
 ```typescript
 // Current: src/components/ProjectList.jsx (258 lines)
 // New: src/components/ProjectList.tsx
 // Split into: ProjectCard, ProjectGrid, CreateProjectDialog
 ```
+
 **Use shadcn:**
+
 - Card component for each project
 - Dialog for project creation
 - Skeleton for loading states
 
 ### Step 4: Extract Custom Hooks 🪝
+
 **Why:** Separate business logic from UI
+
 ```typescript
 // Create: src/hooks/useProjects.ts
 // Create: src/hooks/useExecutives.ts  
 // Create: src/hooks/useContentGeneration.ts
 ```
+
 **Benefits:** Reusable logic, easier testing, cleaner components
 
 ### Step 5: Convert ExecutiveList Component 👥
+
 **Why:** Shows AI voice profiles and scraping status
+
 ```typescript
 // Current: src/components/ExecutiveList.jsx (293 lines)
 // New: src/components/ExecutiveList.tsx
@@ -310,6 +396,7 @@ This modernization will transform the application into a professional, maintaina
 ## 📋 Remaining Tasks (After Immediate Steps)
 
 ### Component Conversions
+
 - [ ] ContentDisplay → TypeScript (largest, 330 lines)
 - [ ] VoiceTraining → TypeScript (complex AI logic)
 - [ ] PostCalendar → TypeScript
@@ -319,6 +406,7 @@ This modernization will transform the application into a professional, maintaina
 - [ ] PlatformSelector → TypeScript with shadcn Select
 
 ### Major Features
+
 - [ ] Implement new layout with shadcn Sidebar component
 - [ ] Add Command Palette (Cmd+K) for quick navigation
 - [ ] Implement loading skeleton screens throughout
@@ -327,6 +415,7 @@ This modernization will transform the application into a professional, maintaina
 - [ ] Add toast notifications for all actions
 
 ### Final Cleanup
+
 - [ ] Remove old JSX components after migration
 - [ ] Remove console.log statements
 - [ ] Update all imports to use @ aliases

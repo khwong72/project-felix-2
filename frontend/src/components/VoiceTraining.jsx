@@ -23,6 +23,7 @@ function VoiceTraining() {
     engagement_metrics: null
   });
 
+  
   useEffect(() => {
     if (selectedExecutive) {
       loadSamplePosts();

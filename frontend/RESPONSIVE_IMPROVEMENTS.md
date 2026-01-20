@@ -85,3 +85,6 @@ Improved the `ContentDisplay.jsx` component to be fully responsive and dynamical
 4. **Maintained Functionality:** All buttons, forms, and interactions work as before
 5. **Improved Readability:** Font sizes scale appropriately for each screen size
 
+
+
+
